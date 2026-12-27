@@ -151,10 +151,10 @@
           <div class="sun-ico">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg>
           </div>
-          <div class="cnt"><span id="weekCount">0</span><span style="opacity:.4">/4</span></div>
+          <div class="cnt"><span id="weekCount">0</span><span style="opacity:.4">/7</span></div>
         </div>
       </div>
-      <div class="goal-label"><b id="goalMsg">0 of 4 situp nights this week</b></div>
+      <div class="goal-label"><b id="goalMsg">0 of 7 situp nights this week</b></div>
     </div>
   </div>
 
@@ -180,7 +180,7 @@
       <div class="nav"><button id="prevM" aria-label="Previous month">‹</button><button id="nextM" aria-label="Next month">›</button></div>
     </div>
     <div class="cal" id="cal"></div>
-    <div class="hint">Tap a day to set it: number → did them → skipped → clear. The flame marks weeks you hit 4+.</div>
+    <div class="hint">Tap a day to set it: number → did them → skipped → clear. The flame marks weeks you did all 7.</div>
   </div>
 
   <!-- WEIGHT -->
@@ -208,7 +208,7 @@
 <script>
 (function(){
   "use strict";
-  const GOAL = 4;
+  const GOAL = 7;
 
   /* ---- storage ---- */
   // Situps use their own key; the old fasting log stays untouched under "after-six:log".
