@@ -226,16 +226,16 @@
   function key(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
   function fromKey(k){const p=k.split("-");return new Date(+p[0],+p[1]-1,+p[2]);}
   function addDays(d,n){const x=new Date(d);x.setDate(x.getDate()+n);x.setHours(0,0,0,0);return x;}
-  function monday(d){const x=new Date(d);const off=(x.getDay()+6)%7;x.setDate(x.getDate()-off);x.setHours(0,0,0,0);return x;}
+  function weekStart(d){const x=new Date(d);x.setDate(x.getDate()-x.getDay());x.setHours(0,0,0,0);return x;}
   const today=new Date();today.setHours(0,0,0,0);
   const todayKey=key(today);
-  const curMon=monday(today);
+  const curWeek=weekStart(today);
   let viewY=today.getFullYear(), viewM=today.getMonth();
   const MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
 
   function madeInWeek(m){let c=0;for(let i=0;i<7;i++){if(log[key(addDays(m,i))]==="made")c++;}return c;}
   function weeklyStreak(){
-    let n=0,m=new Date(curMon);
+    let n=0,m=new Date(curWeek);
     if(madeInWeek(m)>=GOAL){n++;} m=addDays(m,-7);
     while(madeInWeek(m)>=GOAL){n++;m=addDays(m,-7);}
     return n;
@@ -249,7 +249,7 @@
 
   /* ---- render hero ---- */
   function renderHero(){
-    const c=Math.min(madeInWeek(curMon), 99);
+    const c=Math.min(madeInWeek(curWeek), 99);
     const prog=Math.min(c/GOAL,1);
     const C=2*Math.PI*62;
     const arc=document.getElementById("ringArc");
@@ -284,11 +284,11 @@
     document.getElementById("stWeeks").textContent=weeklyStreak();
     document.getElementById("stTotal").textContent=totalDone();
     const cal=document.getElementById("cal"); cal.innerHTML="";
-    ["M","T","W","T","F","S","S"].forEach(l=>{const e=document.createElement("div");e.className="dow";e.textContent=l;cal.appendChild(e);});
+    ["S","M","T","W","T","F","S"].forEach(l=>{const e=document.createElement("div");e.className="dow";e.textContent=l;cal.appendChild(e);});
     cal.appendChild(Object.assign(document.createElement("div"),{className:"dow rail"}));
 
     const first=new Date(viewY,viewM,1);
-    let m=monday(first);
+    let m=weekStart(first);
     const lastDay=new Date(viewY,viewM+1,0);
     const streakNum=weeklyStreak();
 
@@ -315,11 +315,11 @@
       }
       // rail flame cell for this week
       const rail=document.createElement("div"); rail.className="rail";
-      const isCur=(m.getTime()===curMon.getTime());
+      const isCur=(m.getTime()===curWeek.getTime());
       const met=madeInWeek(m)>=GOAL;
       if(isCur && met){
         rail.innerHTML='<div class="flamebig">'+flameSVG+'<span class="num">'+streakNum+'</span></div>';
-      } else if(m<curMon){
+      } else if(m<curWeek){
         rail.innerHTML = met ? '<span class="met">'+flameMini()+'</span>' : '<span class="miss"></span>';
       } else {
         // future week, or this week before the goal is hit
