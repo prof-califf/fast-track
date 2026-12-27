@@ -262,6 +262,7 @@
       : c+" of "+GOAL+" situp nights this week";
     const ws=weeklyStreak();
     document.getElementById("streakPillNum").textContent = ws+"-week streak";
+    document.querySelector("#streakPill svg").style.display = ws>0 ? "" : "none";
   }
 
   /* ---- render tonight ---- */
@@ -316,11 +317,12 @@
       const rail=document.createElement("div"); rail.className="rail";
       const isCur=(m.getTime()===curMon.getTime());
       const met=madeInWeek(m)>=GOAL;
-      if(isCur){
+      if(isCur && met){
         rail.innerHTML='<div class="flamebig">'+flameSVG+'<span class="num">'+streakNum+'</span></div>';
       } else if(m<curMon){
         rail.innerHTML = met ? '<span class="met">'+flameMini()+'</span>' : '<span class="miss"></span>';
       } else {
+        // future week, or this week before the goal is hit
         rail.innerHTML='<span class="fut"></span>';
       }
       cal.appendChild(rail);
