@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>After Six</title>
+<title>Nightly Situps</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="After Six">
+<meta name="apple-mobile-web-app-title" content="Situps">
 <meta name="theme-color" content="#15182b">
 <link rel="apple-touch-icon" href="after-six-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -134,7 +134,7 @@
   <!-- HERO: weekly goal ring -->
   <div class="hero">
     <div class="hero-top">
-      <div class="eyebrow">Goal · After Six</div>
+      <div class="eyebrow">Nightly Situps</div>
       <div class="streak-pill" id="streakPill">
         <svg width="14" height="16" viewBox="0 0 14 16" fill="currentColor"><path d="M7 0c1 3-2 4-2 7 0-1-1-2-1-2-2 2-3 3-3 5a5 5 0 0010 0c0-3-3-4-4-10z"/></svg>
         <span id="streakPillNum">0-week streak</span>
@@ -149,25 +149,22 @@
         </svg>
         <div class="center">
           <div class="sun-ico">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"/>
-              <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/>
-            </svg>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg>
           </div>
           <div class="cnt"><span id="weekCount">0</span><span style="opacity:.4">/4</span></div>
         </div>
       </div>
-      <div class="goal-label"><b id="goalMsg">0 of 4 clean nights this week</b></div>
+      <div class="goal-label"><b id="goalMsg">0 of 4 situp nights this week</b></div>
     </div>
   </div>
 
   <!-- TONIGHT -->
   <div class="card">
     <div class="eyebrow">Tonight</div>
-    <div class="q">Did you keep it past 6&nbsp;PM?</div>
+    <div class="q">Did you do your situps?</div>
     <div class="choices">
-      <button class="choice made" id="btnMade" aria-pressed="false"><span class="ic">●</span><span>Made it</span></button>
-      <button class="choice slip" id="btnSlip" aria-pressed="false"><span class="ic">○</span><span>Ate after 6</span></button>
+      <button class="choice made" id="btnMade" aria-pressed="false"><span class="ic">●</span><span>Did them</span></button>
+      <button class="choice slip" id="btnSlip" aria-pressed="false"><span class="ic">○</span><span>Skipped</span></button>
     </div>
     <div class="verdict" id="verdict"></div>
   </div>
@@ -176,14 +173,14 @@
   <div class="card">
     <div class="cal-stats">
       <div class="s"><div class="k">Your streak</div><div class="v"><span id="stWeeks">0</span> wks</div></div>
-      <div class="s"><div class="k">Clean nights</div><div class="v" id="stTotal">0</div></div>
+      <div class="s"><div class="k">Situp nights</div><div class="v" id="stTotal">0</div></div>
     </div>
     <div class="cal-head">
       <div class="month" id="monthName">Month</div>
       <div class="nav"><button id="prevM" aria-label="Previous month">‹</button><button id="nextM" aria-label="Next month">›</button></div>
     </div>
     <div class="cal" id="cal"></div>
-    <div class="hint">Tap a day to set it: number → made it → ate after 6 → clear. The flame marks weeks you hit 4+.</div>
+    <div class="hint">Tap a day to set it: number → did them → skipped → clear. The flame marks weeks you hit 4+.</div>
   </div>
 
   <!-- WEIGHT -->
@@ -205,7 +202,7 @@
     <button class="wremove" id="wRemove" hidden>Remove latest entry</button>
   </div>
 
-  <div class="foot">Saved on this device.<br>One tap a night, one number a week — that's it.</div>
+  <div class="foot">Saved on this device.<br>One tap a night, one number a week. That's it.</div>
 </div>
 
 <script>
@@ -214,7 +211,9 @@
   const GOAL = 4;
 
   /* ---- storage ---- */
-  const LKEY="after-six:log", WKEY="after-six:weights";
+  // Situps use their own key; the old fasting log stays untouched under "after-six:log".
+  // Keep WKEY as is so existing weight history still loads.
+  const LKEY="situps:log", WKEY="after-six:weights";
   const mem={};
   function loadRaw(k){ try{const s=localStorage.getItem(k);return s?JSON.parse(s):null;}catch(e){return mem[k]?JSON.parse(mem[k]):null;} }
   function saveRaw(k,o){ const s=JSON.stringify(o); try{localStorage.setItem(k,s);}catch(e){mem[k]=s;} }
@@ -241,11 +240,11 @@
     while(madeInWeek(m)>=GOAL){n++;m=addDays(m,-7);}
     return n;
   }
-  function totalClean(){return Object.values(log).filter(v=>v==="made").length;}
+  function totalDone(){return Object.values(log).filter(v=>v==="made").length;}
 
   /* ---- icons ---- */
-  function sunSVG(){return '<svg class="sun-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></svg>';}
-  function moonSVG(){return '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg>';}
+  function doneSVG(){return '<svg class="sun-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';}
+  function skipSVG(){return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 12h12"/></svg>';}
   const flameSVG='<svg width="30" height="38" viewBox="0 0 30 38" fill="var(--flame)"><path d="M15 0c2.4 6.6-4.4 8.8-4.4 15.4 0-2.2-2.4-4.4-2.4-4.4C4 15.4 2 17.6 2 22a13 13 0 0026 0c0-6.6-6.6-8.8-9-22z"/></svg>';
 
   /* ---- render hero ---- */
@@ -259,8 +258,8 @@
     arc.style.stroke = c>=GOAL ? "var(--sun-soft)" : "var(--sun)";
     document.getElementById("weekCount").textContent=c;
     document.getElementById("goalMsg").textContent = c>=GOAL
-      ? "Goal met — "+c+" clean nights this week"
-      : c+" of "+GOAL+" clean nights this week";
+      ? "Goal met — "+c+" situp nights this week"
+      : c+" of "+GOAL+" situp nights this week";
     const ws=weeklyStreak();
     document.getElementById("streakPillNum").textContent = ws+"-week streak";
   }
@@ -272,8 +271,8 @@
     md.classList.toggle("on",v==="made"); sl.classList.toggle("on",v==="slip");
     md.setAttribute("aria-pressed",v==="made"); sl.setAttribute("aria-pressed",v==="slip");
     const ver=document.getElementById("verdict");
-    if(v==="made") ver.innerHTML='<b>Logged — you held the line tonight.</b> <button class="undo" id="undoBtn">clear</button>';
-    else if(v==="slip") ver.innerHTML='<b>Noted — fresh start tomorrow.</b> <button class="undo" id="undoBtn">clear</button>';
+    if(v==="made") ver.innerHTML='<b>Logged. Situps done for tonight.</b> <button class="undo" id="undoBtn">clear</button>';
+    else if(v==="slip") ver.innerHTML='<b>Noted. Fresh start tomorrow.</b> <button class="undo" id="undoBtn">clear</button>';
     else ver.innerHTML='';
     const ub=document.getElementById("undoBtn"); if(ub) ub.onclick=()=>setDay(todayKey,null);
   }
@@ -282,7 +281,7 @@
   function renderCal(){
     document.getElementById("monthName").textContent=MON[viewM]+" "+viewY;
     document.getElementById("stWeeks").textContent=weeklyStreak();
-    document.getElementById("stTotal").textContent=totalClean();
+    document.getElementById("stTotal").textContent=totalDone();
     const cal=document.getElementById("cal"); cal.innerHTML="";
     ["M","T","W","T","F","S","S"].forEach(l=>{const e=document.createElement("div");e.className="dow";e.textContent=l;cal.appendChild(e);});
     cal.appendChild(Object.assign(document.createElement("div"),{className:"dow rail"}));
@@ -302,13 +301,13 @@
         if(!inMonth){ cell.classList.add("other"); cell.textContent=d.getDate(); cell.disabled=true; cell.tabIndex=-1; }
         else{
           const st=log[k];
-          if(st==="made"){ cell.classList.add("made"); cell.innerHTML=sunSVG(); }
-          else if(st==="slip"){ cell.classList.add("slip"); cell.innerHTML=moonSVG(); }
+          if(st==="made"){ cell.classList.add("made"); cell.innerHTML=doneSVG(); }
+          else if(st==="slip"){ cell.classList.add("slip"); cell.innerHTML=skipSVG(); }
           else{ cell.textContent=d.getDate(); }
           if(k===todayKey) cell.classList.add("today");
           if(d>today){ cell.classList.add("other"); cell.disabled=true; }
           else{ cell.onclick=()=>cycle(k); }
-          const stTxt = st==="made"?", made it": st==="slip"?", ate after 6":", not logged";
+          const stTxt = st==="made"?", did situps": st==="slip"?", skipped":", not logged";
           cell.setAttribute("aria-label",k+stTxt);
         }
         cal.appendChild(cell);
